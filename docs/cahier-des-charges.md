@@ -1,7 +1,7 @@
 # Cahier des charges — Optimisation des démarques hebdomadaires (H&M)
 
 ## La question
-Quels articles de la catégorie robe l'équipe merchandising d'H&M doit-elle démarquer chaque semaine pour écouler les stocks sans brader ceux qui se vendent déjà bien ?
+Quels articles de la catégorie "Dresses" l'équipe merchandising d'H&M doit-elle démarquer chaque semaine pour écouler les stocks sans brader ceux qui se vendent déjà bien ?
 
 ---
 
@@ -10,7 +10,7 @@ Chaque semaine, le responsable merchandising de la catégorie choisit, pour chaq
 
 Deux erreurs sont possibles :
 - **Démarquer un article qui se serait vendu quand même** : perte sèche de la remise accordée sur chaque unité vendue.
-- **Ne pas démarquer un article qui stagne** : l'article reste invendu en fin de saison, ce qui coûte environ 60 % de son prix initial (hypothèse : liquidation ou déstockage en fin de saison).
+- **Ne pas démarquer un article qui stagne** : l'article reste invendu en fin de saison, ce qui génère une perte sèche de 40 % de son prix initial (coût d'achat non amorti, hors éventuelle valeur de liquidation).
 
 ## 2. La cible
 - **Variable cible (`nb_ventes`)** : le nombre d'unités vendues d'un article pendant la semaine suivante, mesuré par le nombre de lignes correspondantes dans `transactions_train.csv`.
@@ -18,14 +18,14 @@ Deux erreurs sont possibles :
 - **Limites (ce que la cible ne capture pas)** : les retours clients (non enregistrés dans les transactions) et les ruptures de stock (un article en rupture affiche 0 vente même s'il était demandé).
 
 ## 3. Les métriques
-- **Métrique métier** : la marge hebdomadaire estimée par article, sous l'hypothèse qu'un article coûte 40 % de son prix de vente initial.
+- **Métrique métier** : la marge hebdomadaire estimée par article, sous l'hypothèse d'un coût d'achat égal à 40 % du prix initial $P_0$ : $\text{Marge} = \text{nb\_ventes} \times P_0 \times (1 - r - 0{,}40)$, avec $r \in \{0\,\%, 15\,\%, 30\,\%\}$.
 - **Seuil d'utilité** : faire mieux en marge cumulée que la règle actuelle d'H&M, qui applique systématiquement une démarque de 30 % à tout article en vente depuis plus de 8 semaines.
 - **Métrique modèle** : l'erreur absolue moyenne (MAE) sur le nombre hebdomadaire d'unités vendues (`nb_ventes`).
 
 ## 4. Les garde-fous
 - **Plafond de remise** : remise limitée à 30 % maximum afin de préserver l'image de marque et d'éviter une dévalorisation perçue.
 - **Protection des données personnelles et équité tarifaire** : aucune donnée client utilisée (`customers.csv` exclu) et aucune différenciation de prix selon le client ou le magasin.
-- **Absence de fuite temporelle** : aucune information postérieure au lundi matin de la prédiction n'est utilisée en entrée du modèle.
+- **Absence de fuite temporelle** : aucune information postérieure au lundi matin de la prédiction n'est utilisée en entrée du modèle, et l'évaluation s'effectue sur un découpage strictement chronologique (entraînement sur les premières semaines, test sur les dernières).
 - **Respect de la licence** : aucune donnée brute ou agrégée n'est publiée sur le dépôt GitHub.
 - **Supervision humaine** : le modèle fournit une recommandation chiffrée, mais la décision finale appartient au responsable merchandising.
 
@@ -33,18 +33,17 @@ Deux erreurs sont possibles :
 - **Source** : jeu de données *H&M Personalized Fashion Recommendations*, compétition Kaggle (2022) — [Lien vers la compétition](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations).
 - **Licence et accès** : règlement de la compétition Kaggle. Usage non commercial uniquement, recherche académique et enseignement autorisés (art. 7.A). Redistribution interdite (art. 7.B) : les données ne figurent pas dans le dépôt GitHub, chaque utilisateur les télécharge depuis Kaggle après acceptation des règles.
 - **Fichiers utilisés** : `transactions_train.csv` (date, identifiant article, prix) et `articles.csv` (caractéristiques des articles). Les fichiers `customers.csv` et `images/` sont exclus.
-- **Période et volumétrie** : de septembre 2018 à septembre 2020, environ 31 millions de transactions portant sur 105 000 articles. L'étude se concentre sur une seule catégorie de produits, agrégée par article et par semaine.
-- **Données manquantes** : les coûts réels de production/achat (estimés par hypothèse à 40 % du prix), les niveaux de stock disponibles et le calendrier historique des promotions. Par ailleurs, les prix sont normalisés/transformés et ne correspondent pas à des euros réels.
-
+- **Période et volumétrie** : de septembre 2018 à septembre 2020, environ 31 millions de transactions portant sur 105 000 articles. L'étude se concentre sur la catégorie « Robes » (Dresses), agrégée par article et par semaine.
+- **Données manquantes** : les coûts réels de production/achat (estimés par hypothèse à 40 % du prix), les niveaux de stock disponibles et le calendrier historique des promotions. Par ailleurs, les prix sont normalisés/transformés et ne correspondent pas à des euros réels ; le prix initial $P_0$ et les démarques passées sont donc estimés à partir du prix maximal historique observé par article.
 ---
 
 ## 6. Le plan de travail
 
 ### Approche de modélisation
 1. **Méthode simple (référence naïve)** : les ventes de la semaine prochaine sont supposées égales aux ventes de la semaine en cours.
-2. **Méthode intermédiaire (Jalon 2)** : régression linéaire (OLS) utilisant le prix actuel, l'ancienneté de l'article et l'historique des ventes des semaines précédentes.
+2. **Méthode intermédiaire (Jalon 2)** : régression linéaire (OLS) utilisant le prix actuel (et le taux de démarque appliqué), l'ancienneté de l'article et l'historique des ventes des semaines précédentes.
 3. **Méthode avancée (présentation finale)** : modèle de boosting (LightGBM) intégrant les variables précédentes ainsi que des variables contextuelles (saisonnalité, sous-type d'article).
-4. **Simulation de décision** : les prédictions de ventes servent à simuler la marge attendue selon les trois scénarios de remise (0 %, 15 %, 30 %), puis à comparer la politique obtenue à la règle actuelle des 8 semaines.
+4. **Simulation de décision** : en faisant varier la variable de remise en entrée du modèle (0 %, 15 %, 30 %), on simule la demande et la marge attendue pour chaque scénario, puis on compare la politique optimale obtenue à la règle actuelle des 8 semaines.
 
 ### Répartition des rôles
 | Rôle | Responsabilités | Membre |
