@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Données H&M (licence Kaggle : ne pas publier)
+data/
+*.csv
+*.parquet
+*.zip
