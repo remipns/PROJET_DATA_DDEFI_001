@@ -1,4 +1,4 @@
-# Cahier des charges — Optimisation des démarques hebdomadaires (H&M)
+# Cahier des charges - Optimisation des démarques hebdomadaires (H&M)
 
 ## La question
 Quels articles de la catégorie "Dresses" l'équipe merchandising d'H&M doit-elle démarquer chaque semaine pour écouler les stocks sans brader ceux qui se vendent déjà bien ?
