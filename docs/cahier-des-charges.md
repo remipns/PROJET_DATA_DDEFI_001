@@ -15,7 +15,7 @@ Deux erreurs sont possibles :
 ## 2. La cible
 - **Variable cible (`nb_ventes`)** : le nombre d'unités vendues d'un article pendant la semaine suivante, mesuré par le nombre de lignes correspondantes dans `transactions_train.csv`.
 - **Horizon et disponibilité** : la prédiction est effectuée chaque lundi matin pour la semaine à venir, et la vraie valeur est connue le dimanche soir.
-- **Limites (ce que la cible ne capture pas)** : les retours clients (non enregistrés dans les transactions) et les ruptures de stock (un article en rupture affiche 0 vente même s'il était demandé).
+- **Limites** : les retours clients (non enregistrés dans les transactions) et les ruptures de stock (un article en rupture affiche 0 vente même s'il était demandé).
 
 ## 3. Les métriques
 - **Métrique métier** : la marge hebdomadaire estimée par article, sous l'hypothèse d'un coût d'achat égal à 40 % du prix initial.
