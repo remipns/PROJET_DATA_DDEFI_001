@@ -40,9 +40,9 @@ Deux erreurs sont possibles :
 ## 6. Le plan de travail
 
 ### Approche de modélisation
-1. **Méthode simple (référence naïve)** : les ventes de la semaine prochaine sont supposées égales aux ventes de la semaine en cours.
-2. **Méthode intermédiaire (Jalon 2)** : régression linéaire (OLS) utilisant le prix actuel (et le taux de démarque appliqué), l'ancienneté de l'article et l'historique des ventes des semaines précédentes.
-3. **Méthode avancée (présentation finale)** : modèle de boosting (LightGBM) intégrant les variables précédentes ainsi que des variables contextuelles (saisonnalité, sous-type d'article).
+1. **Méthode simple** : les ventes de la semaine prochaine sont supposées égales aux ventes de la semaine en cours.
+2. **Méthode intermédiaire** : régression linéaire (OLS) utilisant le prix actuel (et le taux de démarque appliqué), l'ancienneté de l'article et l'historique des ventes des semaines précédentes.
+3. **Méthode avancée** : modèle de boosting (LightGBM) intégrant les variables précédentes ainsi que des variables contextuelles (saisonnalité, sous-type d'article).
 4. **Simulation de décision** : en faisant varier la variable de remise en entrée du modèle (0 %, 15 %, 30 %), on simule la demande et la marge attendue pour chaque scénario, puis on compare la politique optimale obtenue à la règle actuelle des 8 semaines.
 
 ### Répartition des rôles
