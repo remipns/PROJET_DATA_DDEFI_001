@@ -30,7 +30,7 @@ Deux erreurs sont possibles :
 - **Supervision humaine** : le modèle fournit une recommandation chiffrée, mais la décision finale appartient au responsable merchandising.
 
 ## 5. Les données
-- **Source** : jeu de données *H&M Personalized Fashion Recommendations*, compétition Kaggle (2022) — [Lien vers la compétition](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations).
+- **Source** : jeu de données *H&M Personalized Fashion Recommendations*, compétition Kaggle (2022) - [Lien vers la compétition](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations).
 - **Licence et accès** : règlement de la compétition Kaggle. Usage non commercial uniquement, recherche académique et enseignement autorisés (art. 7.A). Redistribution interdite (art. 7.B) : les données ne figurent pas dans le dépôt GitHub, chaque utilisateur les télécharge depuis Kaggle après acceptation des règles.
 - **Fichiers utilisés** : `transactions_train.csv` (date, identifiant article, prix) et `articles.csv` (caractéristiques des articles). Les fichiers `customers.csv` et `images/` sont exclus.
 - **Période et volumétrie** : de septembre 2018 à septembre 2020, environ 31 millions de transactions portant sur 105 000 articles. L'étude se concentre sur la catégorie « Robes » (Dresses), agrégée par article et par semaine.
