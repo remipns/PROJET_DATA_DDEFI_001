@@ -18,7 +18,7 @@ Deux erreurs sont possibles :
 - **Limites (ce que la cible ne capture pas)** : les retours clients (non enregistrés dans les transactions) et les ruptures de stock (un article en rupture affiche 0 vente même s'il était demandé).
 
 ## 3. Les métriques
-- **Métrique métier** : la marge hebdomadaire estimée par article, sous l'hypothèse d'un coût d'achat égal à 40 % du prix initial $P_0$ : $\text{Marge} = \text{nb\_ventes} \times P_0 \times (1 - r - 0{,}40)$, avec $r \in \{0\,\%, 15\,\%, 30\,\%\}$.
+- **Métrique métier** : la marge hebdomadaire estimée par article, sous l'hypothèse d'un coût d'achat égal à 40 % du prix initial.
 - **Seuil d'utilité** : faire mieux en marge cumulée que la règle actuelle d'H&M, qui applique systématiquement une démarque de 30 % à tout article en vente depuis plus de 8 semaines.
 - **Métrique modèle** : l'erreur absolue moyenne (MAE) sur le nombre hebdomadaire d'unités vendues (`nb_ventes`).
 
